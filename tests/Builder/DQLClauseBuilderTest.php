@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ExeGeseIT\DoctrineQuerySearchHelper\Tests\Builder;
 
 use Doctrine\DBAL\DriverManager;
+use Doctrine\ORM\Configuration;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\QueryBuilder;
@@ -19,10 +20,7 @@ final class DQLClauseBuilderTest extends TestCase
 
     protected function setUp(): void
     {
-        $configuration = ORMSetup::createAttributeMetadataConfiguration(
-            paths: [__DIR__ . '/../Entity'],
-            isDevMode: true,
-        );
+        $configuration = $this->createOrmConfiguration([__DIR__ . '/../Fixtures/Entity']);
 
         $connection = DriverManager::getConnection([
             'driver' => 'pdo_sqlite',
@@ -452,16 +450,42 @@ final class DQLClauseBuilderTest extends TestCase
     public function testItKeepsInitialOrderByAfterPaginatorSort(): void
     {
         $queryBuilder = $this->createBaseQueryBuilder();
-        $queryBuilder->addOrderBy('dwh.modifieddate', 'DESC');
+        // No explicit direction (defaults to ASC): ORM < 3.7 only takes strings, ORM 4 only \SortDirection.
+        $queryBuilder->addOrderBy('dwh.modifieddate');
 
         QueryClauseBuilder::getInstance($queryBuilder)
             ->setSearchFields([])
-            ->getQueryBuilder([], 'dwh.organizationkey ASC');
+            ->getQueryBuilder([], 'dwh.organizationkey DESC');
 
         self::assertSame(
-            'SELECT dwh FROM ExeGeseIT\DoctrineQuerySearchHelper\Tests\Fixtures\Entity\Datawarehouse dwh ORDER BY dwh.organizationkey ASC, dwh.modifieddate DESC',
+            'SELECT dwh FROM ExeGeseIT\DoctrineQuerySearchHelper\Tests\Fixtures\Entity\Datawarehouse dwh ORDER BY dwh.organizationkey DESC, dwh.modifieddate ASC',
             $this->normalizeDql($queryBuilder->getDQL())
         );
+    }
+
+    /**
+     * ORM >= 3.5 on PHP >= 8.4: createAttributeMetadataConfig() (native lazy objects, the only API in ORM 4).
+     * Otherwise (PHP 8.3, ORM < 3.5): createAttributeMetadataConfiguration().
+     *
+     * @param list<string> $paths
+     */
+    private function createOrmConfiguration(array $paths): Configuration
+    {
+        // @phpstan-ignore function.alreadyNarrowedType (always true with the latest ORM, false with doctrine/orm < 3.5 — "lowest" CI jobs)
+        if (\PHP_VERSION_ID >= 80400 && method_exists(ORMSetup::class, 'createAttributeMetadataConfig')) {
+            $configuration = ORMSetup::createAttributeMetadataConfig(paths: $paths, isDevMode: true);
+
+            // ORM 3.x: no proxy dir is configured, so native lazy objects must be enabled explicitly.
+            // ORM 4 always uses them and has removed enableNativeLazyObjects().
+            // @phpstan-ignore function.alreadyNarrowedType (always true with ORM 3.x, false with doctrine/orm 4)
+            if (method_exists($configuration, 'enableNativeLazyObjects')) {
+                $configuration->enableNativeLazyObjects(true);
+            }
+
+            return $configuration;
+        }
+
+        return ORMSetup::createAttributeMetadataConfiguration(paths: $paths, isDevMode: true);
     }
 
     private function createBaseQueryBuilder(): QueryBuilder

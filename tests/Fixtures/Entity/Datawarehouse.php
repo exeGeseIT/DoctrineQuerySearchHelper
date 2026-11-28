@@ -15,8 +15,8 @@ use ExeGeseIT\DoctrineQuerySearchHelper\Tests\Fixtures\Repository\DatawarehouseR
 #[ORM\Entity(repositoryClass: DatawarehouseRepository::class, readOnly: true)]
 final class Datawarehouse
 {
-    public const CREDIT_LINE = 'C';
-    public const DEBIT_LINE = 'D';
+    public const string CREDIT_LINE = 'C';
+    public const string DEBIT_LINE = 'D';
 
     /**
      * @var Collection<int, Datawarehouseaccounting>

@@ -14,14 +14,14 @@ use Nette\Utils\Json;
  */
 final class SearchHelper
 {
-    public const NULL_VALUE = '_NULL_';
+    public const string NULL_VALUE = '_NULL_';
 
     /**
      * SQL LIKE escape character.
      *
      * Must be a single character because SQL ESCAPE expects one character.
      */
-    public const LIKE_ESCAPE_CHARACTER = '\\';
+    public const string LIKE_ESCAPE_CHARACTER = '\\';
 
     /**
      * @var array<string, list<WhereCriteria>>|non-empty-array<string, array<string, list<WhereCriteria>>>

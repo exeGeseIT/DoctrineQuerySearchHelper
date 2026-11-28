@@ -3,7 +3,7 @@
 
 
 # DoctrineQuerySearchHelper
-![PHP Version](https://img.shields.io/badge/php-%3E%3D8.2-blue)
+![PHP Version](https://img.shields.io/badge/php-%3E%3D8.3-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 DoctrineQuerySearchHelper is a lightweight helper package for building dynamic `WHERE` clauses with Doctrine ORM or Doctrine DBAL query builders.
@@ -32,8 +32,8 @@ It helps you convert a structured `$search` array into safe, reusable and centra
 
 ## Requirements
 
-- PHP 8.2 or higher
-- Doctrine ORM or Doctrine DBAL
+- PHP 8.3 or higher
+- Doctrine ORM 3 (and its Doctrine DBAL)
 
 
 ## Installation

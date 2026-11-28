@@ -9,7 +9,7 @@ use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 
 return RectorConfig::configure()
     // ->withoutParallel()
-    ->withPhpSets(php82: true)
+    ->withPhpSets() // PHP level read from composer.json "require.php"
     ->withPHPStanConfigs([
         __DIR__ . '/rector-phpstan.neon',
     ])

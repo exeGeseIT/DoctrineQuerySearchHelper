@@ -26,7 +26,7 @@ dphp composer install
 dphp composer test        # PHPUnit
 dphp composer lint        # PHPStan + Rector (dry-run) + ECS
 dphp composer lint:fix    # Rector + ECS fixes
-DPHP_VERSION=8.2 dphp composer test   # minimum supported PHP (image local/php-toolbox:8.2, built on first use)
+DPHP_VERSION=8.3 dphp composer test   # minimum supported PHP (image local/php-toolbox:8.3, built on first use)
 dphp --rebuild            # rebuild the toolbox image (e.g. after adding an extension)
 ```
 
@@ -34,11 +34,15 @@ dphp --rebuild            # rebuild the toolbox image (e.g. after adding an exte
 
 ## Constraints
 
-- Supported range is declared in `composer.json`: PHP `>=8.2`, `doctrine/orm ^2.9 | ^3.0`,
-  `nette/utils ^3.2 || ^4.0`. Code must work across the whole range — no PHP 8.3+ syntax,
-  no ORM-3-only API without a fallback.
-- CI (`.github/workflows/ci.yml`) runs PHPUnit on PHP 8.2–8.5 × lowest/highest dependencies,
+- Supported range is declared in `composer.json`: PHP `>=8.3` (only PHP branches still
+  supported upstream), `doctrine/orm ^3.0`, `nette/utils ^4.0`. Code must work across the whole
+  range — no PHP 8.4+ syntax (property hooks, asymmetric visibility…) while 8.3 is supported.
+- Doctrine ORM 4 is the next target: CI already runs the suite against `doctrine/orm 4.0.x-dev`
+  as a non-blocking job. Add `|| ^4.0` to the constraint only once ORM 4.0 is released and
+  that job is green.
+- CI (`.github/workflows/ci.yml`) runs PHPUnit on PHP 8.3–8.6 × lowest/highest dependencies,
   plus `composer lint` on PHP 8.4. A change is done when that matrix is green.
+- When dropping a PHP version, bump `require.php`; Rector reads its PHP level from it.
 - Tests only need a query builder: they use `pdo_sqlite` in memory as the DBAL platform and
   assert on `getSQL()`; nothing is executed against a database.
 

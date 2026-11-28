@@ -19,7 +19,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withRootFiles()
-    ->withImportNames(importShortClasses: false, removeUnusedImports: true)
+    ->withImportNames(importShortClasses: false)
     // ->withTypeCoverageLevel(23)
     ->withPreparedSets(
         deadCode: true,
@@ -28,9 +28,6 @@ return RectorConfig::configure()
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
         privatization: true,
-        naming: true,
-        instanceOf: true,
-        earlyReturn: true,
         rectorPreset: true,
         phpunitCodeQuality: true,
         phpunitMockToStub: true,
@@ -42,6 +39,7 @@ return RectorConfig::configure()
         phpunit: true,
     )
     ->withAttributesSets(all: true)
+    ->reportUnusedSkips()
     ->withSkip([
         NewlineBetweenClassLikeStmtsRector::class,
         PreferPHPUnitThisCallRector::class,

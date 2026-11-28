@@ -35,7 +35,7 @@ dphp --rebuild            # rebuild the toolbox image (e.g. after adding an exte
 ## Constraints
 
 - Supported range is declared in `composer.json`: PHP `>=8.3` (only PHP branches still
-  supported upstream), `doctrine/orm ^3.0`, `nette/utils ^4.0`. Code must work across the whole
+  supported upstream), `doctrine/orm ^3.0`, `doctrine/dbal ^4.0` (used directly by `DBALClauseBuilder`), `nette/utils ^4.0`.. Code must work across the whole
   range — no PHP 8.4+ syntax (property hooks, asymmetric visibility…) while 8.3 is supported.
 - Doctrine ORM 4 is the next target: CI already runs the suite against `doctrine/orm 4.0.x-dev`
   as a non-blocking job. Add `|| ^4.0` to the constraint only once ORM 4.0 is released and

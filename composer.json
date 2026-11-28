@@ -10,10 +10,11 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
-        "doctrine/orm": "^2.9 | ^3.0",
+        "php": ">=8.3",
+        "doctrine/dbal": "^4.0",
+        "doctrine/orm": "^3.0",
         "doctrine/sql-formatter": "^1.5",
-        "nette/utils": "^3.2 || ^4.0"
+        "nette/utils": "^4.0"
     },
     "require-dev": {
         "phpstan/extension-installer": "^1.2",

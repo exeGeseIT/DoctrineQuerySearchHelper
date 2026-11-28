@@ -9,22 +9,22 @@ namespace ExeGeseIT\DoctrineQuerySearchHelper;
  */
 final class SearchFilter
 {
-    public const FILTER = '?';
-    public const EQUAL = '=';
-    public const NOT_EQUAL = '!';
-    public const LIKE = '%';
-    public const NOT_LIKE = '!%';
-    public const LIKE_STRICT = '%=';
-    public const NOT_LIKE_STRICT = '!%=';
-    public const NULL = '_';
-    public const NOT_NULL = '!_';
-    public const GREATER = '>';
-    public const GREATER_OR_EQUAL = '>=';
-    public const LOWER = '<';
-    public const LOWER_OR_EQUAL = '<=';
-    public const COMPOSITE_OR = '|';
-    public const COMPOSITE_AND_OR = '&|';
-    public const COMPOSITE_AND = '&';
+    public const string FILTER = '?';
+    public const string EQUAL = '=';
+    public const string NOT_EQUAL = '!';
+    public const string LIKE = '%';
+    public const string NOT_LIKE = '!%';
+    public const string LIKE_STRICT = '%=';
+    public const string NOT_LIKE_STRICT = '!%=';
+    public const string NULL = '_';
+    public const string NOT_NULL = '!_';
+    public const string GREATER = '>';
+    public const string GREATER_OR_EQUAL = '>=';
+    public const string LOWER = '<';
+    public const string LOWER_OR_EQUAL = '<=';
+    public const string COMPOSITE_OR = '|';
+    public const string COMPOSITE_AND_OR = '&|';
+    public const string COMPOSITE_AND = '&';
 
     public static function isCompositeFilter(string $filter): bool
     {

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHPUnit — PHP ${{ matrix.php }} (${{ matrix.dependencies }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+        # lowest  : bornes basses de composer.json (doctrine/orm 3.0, nette/utils 4.0…)
+        # highest : dernières versions compatibles
+        dependencies: [lowest, highest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+
+      - run: composer test
+
+  # Doctrine ORM 4 n'est pas encore publiée : on teste la branche de développement
+  # pour anticiper. Job non bloquant (continue-on-error) tant que ORM 4 n'est pas
+  # sortie et que la contrainte "^3.0 || ^4.0" n'est pas ajoutée à composer.json.
+  orm-next:
+    name: PHPUnit — doctrine/orm 4.0.x-dev (non bloquant)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Require doctrine/orm 4.0.x-dev
+        run: |
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer require --no-update --no-interaction "doctrine/orm:4.0.x-dev"
+
+      - uses: ramsey/composer-install@v3
+
+      - run: composer test
+
+  lint:
+    name: Lint (PHPStan, Rector, ECS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - uses: ramsey/composer-install@v3
+
+      - run: composer lint

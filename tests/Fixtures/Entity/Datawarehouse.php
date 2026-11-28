@@ -15,8 +15,8 @@ use ExeGeseIT\DoctrineQuerySearchHelper\Tests\Fixtures\Repository\DatawarehouseR
 #[ORM\Entity(repositoryClass: DatawarehouseRepository::class, readOnly: true)]
 final class Datawarehouse
 {
-    public const CREDIT_LINE = 'C';
-    public const DEBIT_LINE = 'D';
+    public const string CREDIT_LINE = 'C';
+    public const string DEBIT_LINE = 'D';
 
     /**
      * @var Collection<int, Datawarehouseaccounting>
@@ -49,8 +49,8 @@ final class Datawarehouse
         private ?string $thirdparty = null,
         #[ORM\Column(name: 'ownerDatawarehouse', length: 255)]
         private ?string $owner = null,
-        #[ORM\Column(name: 'docdateDatawarehouse', type: Types::DATE_MUTABLE)]
-        private ?\DateTimeInterface $docdate = null,
+        #[ORM\Column(name: 'docdateDatawarehouse', type: Types::DATE_IMMUTABLE)]
+        private ?\DateTimeImmutable $docdate = null,
         #[ORM\Column(name: 'refDatawarehouse', length: 255)]
         private ?string $reference = null,
         #[ORM\Column(name: 'externalrefDatawarehouse', length: 255, nullable: true)]

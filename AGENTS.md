@@ -43,6 +43,8 @@ dphp --rebuild            # rebuild the toolbox image (e.g. after adding an exte
   that job is green.
 - CI (`.github/workflows/ci.yml`) runs PHPUnit on PHP 8.3–8.6 × lowest/highest dependencies,
   plus `composer lint` on PHP 8.4. A change is done when that matrix is green.
+- After any change to the CI job matrix (`.github/workflows/ci.yml`) has run on `main`,
+  run `bin/sync-branch-protection.sh` so the required status checks match the new job names.
 - When dropping a PHP version, bump `require.php`; Rector reads its PHP level from it.
 - Tests only need a query builder: they use `pdo_sqlite` in memory as the DBAL platform and
   assert on `getSQL()`; nothing is executed against a database.

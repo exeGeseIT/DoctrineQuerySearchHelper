@@ -4,7 +4,7 @@
 
 # DoctrineQuerySearchHelper
 [![Latest Stable Version](https://img.shields.io/packagist/v/exegeseit/doctrinequerysearch-helper)](https://packagist.org/packages/exegeseit/doctrinequerysearch-helper)
-![PHP Version](https://img.shields.io/badge/php-%3E%3D8.3-blue)
+![PHP Version](https://img.shields.io/packagist/dependency-v/exegeseit/doctrinequerysearch-helper/php)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 DoctrineQuerySearchHelper is a lightweight helper package for building dynamic `WHERE` clauses with Doctrine ORM or Doctrine DBAL query builders.

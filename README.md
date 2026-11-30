@@ -3,6 +3,7 @@
 
 
 # DoctrineQuerySearchHelper
+[![Latest Stable Version](https://img.shields.io/packagist/v/exegeseit/doctrinequerysearch-helper)](https://packagist.org/packages/exegeseit/doctrinequerysearch-helper)
 ![PHP Version](https://img.shields.io/badge/php-%3E%3D8.3-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 

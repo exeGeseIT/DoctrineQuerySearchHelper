@@ -13,7 +13,8 @@ structured `$search` array. Not a Symfony app: no kernel, no web server, no data
 - `src/SearchFilter.php` — helpers that build tokenized search keys (`equal`, `like`, `null`,
   `greaterOrEqual`, `andOr`…). `src/SearchHelper.php`, `src/FilterExprFn.php` — utilities.
 - `src/ValueObject/` — `WhereCriteria`, `SortCriteria`.
-- `tests/` — PHPUnit 11. `tests/Fixtures/` holds Doctrine entities/repositories used by the tests.
+- `tests/` — PHPUnit 12 (PHP 8.3) or 13 (PHP 8.4+), picked by Composer; tests must run on both.
+  `tests/Fixtures/` holds Doctrine entities/repositories used by the tests.
 
 ## Commands
 

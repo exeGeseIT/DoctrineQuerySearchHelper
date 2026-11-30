@@ -33,7 +33,12 @@ It helps you convert a structured `$search` array into safe, reusable and centra
 ## Requirements
 
 - PHP 8.3 or higher
-- Doctrine ORM 3 (and its Doctrine DBAL)
+- Doctrine ORM 3
+- Doctrine DBAL 4
+- nette/utils 4
+
+Version 6 dropped support for PHP 8.2, Doctrine ORM 2, Doctrine DBAL 2/3 and nette/utils 3:
+stay on `^5.0` if you need them.
 
 
 ## Installation

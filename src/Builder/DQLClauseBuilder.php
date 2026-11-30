@@ -9,6 +9,7 @@ use Doctrine\ORM\Query\Expr\OrderBy;
 use Doctrine\ORM\QueryBuilder;
 use ExeGeseIT\DoctrineQuerySearchHelper\FilterExprFn;
 use ExeGeseIT\DoctrineQuerySearchHelper\SearchHelper;
+use ExeGeseIT\DoctrineQuerySearchHelper\ValueObject\SortCriteria;
 
 /**
  * Constructeur de clauses DQL pour la construction de requêtes Doctrine ORM.
@@ -21,6 +22,8 @@ use ExeGeseIT\DoctrineQuerySearchHelper\SearchHelper;
  */
 class DQLClauseBuilder extends AbstractDoctrineClauseBuilder
 {
+    private static ?bool $ormAcceptsSortDirectionEnum = null;
+
     public function __construct(
         private readonly QueryBuilder $queryBuilder,
     ) {}
@@ -102,12 +105,46 @@ class DQLClauseBuilder extends AbstractDoctrineClauseBuilder
         $this->queryBuilder->resetDQLPart('orderBy');
 
         foreach ($sorts as $sort) {
-            $this->queryBuilder->addOrderBy($sort->field, $sort->direction);
+            $this->addSortCriteria($sort);
         }
 
         /** @var OrderBy $sort */
         foreach ($initialOrder as $sort) {
             $this->queryBuilder->addOrderBy($sort);
         }
+    }
+
+    /**
+     * Direction de tri : enum \SortDirection (PHP 8.6, polyfillé en deçà) dès doctrine/orm 3.7,
+     * où les chaînes sont dépréciées, et seule forme acceptée par doctrine/orm 4 ;
+     * chaîne ('ASC'|'DESC') pour doctrine/orm 3.0–3.6.
+     */
+    private function addSortCriteria(SortCriteria $sort): void
+    {
+        if (!$this->ormAcceptsSortDirectionEnum()) {
+            $this->queryBuilder->addOrderBy($sort->field, $sort->direction);
+
+            return;
+        }
+
+        $this->queryBuilder->addOrderBy(
+            $sort->field,
+            'DESC' === $sort->direction ? \SortDirection::Descending : \SortDirection::Ascending,
+        );
+    }
+
+    /**
+     * Inspecte la signature de QueryBuilder::addOrderBy() plutôt que l'existence de l'enum :
+     * \SortDirection existe aussi avec doctrine/orm < 3.7 (PHP 8.6 natif ou symfony/polyfill-php86).
+     */
+    private function ormAcceptsSortDirectionEnum(): bool
+    {
+        if (null === self::$ormAcceptsSortDirectionEnum) {
+            $parameters = (new \ReflectionMethod(QueryBuilder::class, 'addOrderBy'))->getParameters();
+
+            self::$ormAcceptsSortDirectionEnum = str_contains((string) ($parameters[1] ?? null)?->getType(), 'SortDirection');
+        }
+
+        return self::$ormAcceptsSortDirectionEnum;
     }
 }
